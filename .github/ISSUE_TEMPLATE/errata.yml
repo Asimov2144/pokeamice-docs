@@ -1,0 +1,33 @@
+name: 报错与勘误 · Errata / Correction
+description: 反馈译文指正、原文转写错漏、元数据更正或失效链接 / Report translation, transcription, metadata, or link issues
+title: "[勘误] "
+labels: ["errata"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢指正！也可以直接在文章页选中对应段落后点击「报错 ↗」，系统会自动把篇名、段落号和原句预填进来。  
+        *Thank you for helping improve the archive! You can also click "Errata ↗" on any article page to prefill the entry details automatically.*
+  - type: input
+    id: page_url
+    attributes:
+      label: 页面链接 · Page URL
+      placeholder: https://docs.pokeamice.com/...
+    validations:
+      required: true
+  - type: checkboxes
+    id: kind
+    attributes:
+      label: 问题类型 · Type of Report
+      options:
+        - label: 译文措辞 / 专有名词译名指正 (Translation / Terminology)
+        - label: 原文转写 / 扫描 OCR 错漏 (Source transcription / OCR typo)
+        - label: 元数据更正：人物、作品、日期、来源链接 (Metadata / Broken link)
+        - label: 站点显示、搜索或功能问题 (Site UI / Search bug)
+  - type: textarea
+    id: details
+    attributes:
+      label: 具体说明与修改建议 · Details & Suggested Fix
+      description: 请注明涉及段落（§N 或扫描页码）、原句及参考依据。
+    validations:
+      required: true
